@@ -16,7 +16,7 @@ export function getSolutionNav(solution: Solution, overrides?: NavItemsOverride,
   if (!getHref) return nav;
   const mapItems = (items: SolutionNav['primaryItems']) => items.map((item) => ({
     ...item, href: getHref(item.id),
-    ...Object.fromEntries((['sections', 'popoverSections'] as const).filter((key) => item[key]).map((key) => [key,
+    ...Object.fromEntries((['sections', 'supplementarySections'] as const).filter((key) => item[key]).map((key) => [key,
       item[key]!.map((section) => ({ ...section, items: section.items.map((link) => ({ ...link, href: getHref(link.id) })) })),
     ])),
   }));

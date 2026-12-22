@@ -25,6 +25,12 @@ describe('reservedInlineEnd', () => {
     expect(vars['application.content.width']).toBe('calc(100vw - 828px)');
   });
 
+  it("includes the layout's left application margin in the application width, as the layout does", () => {
+    const vars = reservedInlineEndVariables({ ...input, applicationMarginLeft: 16 });
+    expect(vars['application.width']).toBe('calc(100vw - 844px)');
+    expect(vars['application.right']).toBe('728px');
+  });
+
   it("covers every variable the published layout measures from the window's right edge", () => {
     // The published layout writes each variable as u("<name>"),":<value>". Read them from its source,
     // so a Kibana update that adds or renames a right-edge variable fails here.

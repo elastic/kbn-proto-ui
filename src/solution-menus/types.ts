@@ -18,7 +18,11 @@ export interface NavItem extends NavLink {
   iconType: string;
   secondaryMenuTitle?: string;
   sections?: NavSection[];
-  popoverSections?: NavSection[];
+  /**
+   * Supplementary sections appended to the hover popover and, when `sections` are set, the expanded
+   * side panel. Not shown in More. Matches `@kbn/ui-side-navigation`.
+   */
+  supplementarySections?: NavSection[];
 }
 export interface SolutionNav {
   primaryItems: NavItem[];
