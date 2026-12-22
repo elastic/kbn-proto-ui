@@ -28,6 +28,11 @@ describe('solution navigation', () => {
     expect(nav.overflowItems?.[0].href).toBe('/prototype/inbox');
     expect(nav.footerItems[0].sections?.[0].items[0].href).toBe('/prototype/get_started');
   });
+  it('maps host URLs in supplementary sections', () => {
+    const nav = getSolutionNav('observability', (nav) => ({ ...nav, primaryItems: [{ ...nav.primaryItems[0],
+      supplementarySections: [{ id: 'more', items: [{ id: 'extra', label: 'Extra', href: '/extra' }] }] }] }), (id) => `/prototype/${id}`);
+    expect(nav.primaryItems[0].supplementarySections?.[0].items[0].href).toBe('/prototype/extra');
+  });
 });
 it('keeps the project sidebar within Kibana sizing limits', () => {
   expect(getDefaultSidebarWidth(1440)).toBe(432);

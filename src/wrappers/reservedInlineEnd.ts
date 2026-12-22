@@ -15,14 +15,16 @@ export interface ReservedInlineEndInput {
   readonly navigationWidth: number;
   readonly sidebarWidth: number;
   readonly applicationMarginRight: number;
+  /** As the layout's `applicationMarginLeft`: 0 unless the layout has no navigation. */
+  readonly applicationMarginLeft?: number;
 }
 
 /** The right-edge layout variables and their values with `reserved` pixels kept free. */
-export function reservedInlineEndVariables({ reserved, navigationWidth, sidebarWidth, applicationMarginRight }: ReservedInlineEndInput): Record<LayoutVarName, string> {
+export function reservedInlineEndVariables({ reserved, navigationWidth, sidebarWidth, applicationMarginRight, applicationMarginLeft = 0 }: ReservedInlineEndInput): Record<LayoutVarName, string> {
   const r = `${reserved}px`;
   const fullWidth = `calc(100vw - ${reserved}px)`;
   const applicationRight = `${applicationMarginRight + sidebarWidth + reserved}px`;
-  const applicationWidth = `calc(100vw - ${navigationWidth + applicationMarginRight + sidebarWidth + reserved}px)`;
+  const applicationWidth = `calc(100vw - ${navigationWidth + applicationMarginLeft + applicationMarginRight + sidebarWidth + reserved}px)`;
   return {
     'banner.right': r,
     'banner.width': fullWidth,
